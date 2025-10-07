@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundoracity Crownfunding Expert</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+primary: '#00FFEF',
+secondary: '#1f2937'
+},
+borderRadius: {
+'none': '0px',
+'sm': '4px',
+DEFAULT: '8px',
+'md': '12px',
+'lg': '16px',
+'xl': '20px',
+'2xl': '24px',
+'3xl': '32px',
+'full': '9999px',
+'button': '8px'
+}
+}
+}
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+<style>
+:where([class^="ri-"])::before {
+content: "\f3c2";
+}
+body {
+font-family: 'Inter', sans-serif;
+}
+.hero-bg {
+background: linear-gradient(135deg, rgba(0, 255, 239, 0.1) 0%, rgba(31, 41, 55, 0.05) 100%);
+}
+.page {
+display: none;
+}
+.page.active {
+display: block;
+}
+.nav-link {
+transition: color 0.3s ease;
+}
+.nav-link:hover {
+color: #00FFEF;
+}
+.nav-link.active {
+color: #00FFEF;
+}
+.btn-primary {
+background: #00FFEF;
+color: #1f2937;
+transition: all 0.3s ease;
+}
+.btn-primary:hover {
+background: #00e6d6;
+transform: translateY(-2px);
+}
+.btn-secondary {
+border: 2px solid #00FFEF;
+color: #00FFEF;
+transition: all 0.3s ease;
+}
+.btn-secondary:hover {
+background: #00FFEF;
+color: #1f2937;
+transform: translateY(-2px);
+}
+.card {
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+transform: translateY(-5px);
+box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+.faq-item {
+border-bottom: 1px solid #e5e7eb;
+}
+.faq-content {
+max-height: 0;
+overflow: hidden;
+transition: max-height 0.3s ease;
+}
+.faq-content.active {
+max-height: 200px;
+}
+.mobile-menu {
+transform: translateX(100%);
+transition: transform 0.3s ease;
+}
+.mobile-menu.active {
+transform: translateX(0);
+}
+</style>
+</head>
+<body class="bg-white text-gray-900">
+<!-- Navigation -->
+<nav class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm z-50 border-b border-gray-100">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16">
+<div class="flex items-center">
+<span class="text-2xl font-bold font-['Bitcount Grid Single'] text-primary">Fundoracity</span>
+</div>
+<!-- Desktop Menu -->
+<div class="hidden md:block">
+<div class="ml-10 flex items-baseline space-x-8">
+<a href="#" class="nav-link active" data-page="home">Home</a>
+<a href="#" class="nav-link" data-page="about">About</a>
+<a href="#" class="nav-link" data-page="services">Services</a>
+<a href="#" class="nav-link" data-page="contact">Contact</a>
+</div>
+</div>
+<!-- Mobile menu button -->
+<div class="md:hidden">
+<button id="mobile-menu-btn" class="w-6 h-6 flex items-center justify-center">
+<i class="ri-menu-line text-xl"></i>
+</button>
+</div>
+</div>
+</div>
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="mobile-menu fixed top-16 right-0 bottom-0 w-64 bg-white shadow-lg md:hidden">
+<div class="px-4 py-6 space-y-4">
+<a href="#" class="block nav-link active" data-page="home">Home</a>
+<a href="#" class="block nav-link" data-page="about">About</a>
+<a href="#" class="block nav-link" data-page="services">Services</a>
+<a href="#" class="block nav-link" data-page="contact">Contact</a>
+</div>
+</div>
+</nav>
+<!-- Home Page -->
+<div id="home" class="page active">
+<!-- Hero Section -->
+<section class="hero-bg pt-20 pb-16 min-h-screen flex items-center relative overflow-hidden">
+<div class="absolute inset-0 w-full h-full">
+<div class="absolute inset-0 bg-black/40 z-10"></div>
+<iframe
+class="w-full h-full object-cover"
+src="https://www.youtube.com/embed/gXFATcwrO-U?controls=0&autoplay=1&mute=1&loop=1&playlist=gXFATcwrO-U"
+title="Background Video"
+frameborder="0"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+allowfullscreen>
+</iframe>
+</div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-20">
+<div class="text-center">
+<h1 class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
+Your Crowdfunding Success<br>
+<span class="text-primary drop-shadow-lg">Starts Here</span>
+</h1>
+<p class="text-xl md:text-2xl text-white/90 mb-8 max-w-4xl mx-auto leading-relaxed drop-shadow-lg">
+Fundoracity is your expert partner in crowdfunding success. We specialize in creating, managing, and promoting campaigns that exceed funding goals. From strategy to execution, we're here to make your crowdfunding journey successful.
+</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="btn-primary px-8 py-4 !rounded-button font-semibold text-lg whitespace-nowrap" data-page="contact">
+Contact us
+</button>
+<button class="btn-secondary px-8 py-4 !rounded-button font-semibold text-lg whitespace-nowrap bg-transparent" data-page="services">
+View Our Services
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- About Mini Section -->
+<section class="py-20 bg-gray-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid md:grid-cols-2 gap-12 items-center">
+<div>
+<h2 class="text-3xl md:text-4xl font-bold mb-6 text-secondary">
+Combining Creativity, Technology & Strategy
+</h2>
+<p class="text-lg text-gray-600 mb-8 leading-relaxed">
+At Fundoracity, we believe in the power of collective funding. Our team blends creative storytelling, cutting-edge promotion, and proven strategies to help campaigns succeed. We don't just launch crowdfunding projects, we create impactful experiences that inspire backers and deliver real results.
+</p>
+<button class="btn-secondary px-6 py-3 !rounded-button font-semibold whitespace-nowrap bg-transparent" data-page="about">
+Read More
+</button>
+</div>
+<div class="relative">
+<img src="https://readdy.ai/api/search-image?query=creative%20digital%20team%20collaboration%2C%20modern%20office%20workspace%2C%20diverse%20professionals%20working%20on%20laptops%20and%20tablets%2C%20bright%20collaborative%20environment%2C%20innovation%20and%20creativity%2C%20contemporary%20business%20setting%2C%20natural%20lighting%2C%20professional%20teamwork%20atmosphere&width=600&height=400&seq=about1&orientation=landscape"
+alt="Team collaboration" class="w-full h-80 object-cover rounded-2xl shadow-lg">
+</div>
+</div>
+</div>
+</section>
+<!-- Services Preview -->
+<section class="py-20">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16">
+<h2 class="text-3xl md:text-4xl font-bold mb-4 text-secondary">Our Services</h2>
+<p class="text-xl text-gray-600 max-w-3xl mx-auto">
+We offer comprehensive digital solutions to help your business succeed online
+</p>
+</div>
+<div class="grid md:grid-cols-3 gap-8 mb-12">
+<div class="card bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+<div class="w-16 h-16 flex items-center justify-center bg-primary/10 rounded-2xl mb-6">
+<i class="ri-funds-line text-2xl text-primary"></i>
+</div>
+<h3 class="text-2xl font-bold mb-4 text-secondary">Campaign Setup</h3>
+<p class="text-gray-600 mb-6 leading-relaxed">
+We handle everything from concept strategy, platform selection, story creation, visuals, and reward structuring to ensure a strong launch.
+</p>
+<ul class="space-y-2 text-gray-600">
+<li class="flex items-center">
+<i class="ri-check-line text-primary mr-2"></i>
+Platform Selection & Optimization
+</li>
+<li class="flex items-center">
+<i class="ri-check-line text-primary mr-2"></i>
+Campaign Story & Video Creation
+</li>
+<li class="flex items-center">
+<i class="ri-check-line text-primary mr-2"></i>
+Reward Strategy & Setup
+</li>
+</ul>
+</div>
+<div class="card bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+<div class="w-16 h-16 flex items-center justify-center bg-primary/10 rounded-2xl mb-6">
+<i class="ri-megaphone-line text-2xl text-primary"></i>
+</div>
+<h3 class="text-2xl font-bold mb-4 text-secondary">Campaign Promotion</h3>
+<p class="text-gray-600 mb-6 leading-relaxed">
+We plan and execute social media ads, email campaigns, and PR outreach to attract backers, build trust, and boost campaign visibility.
+</p>
+<ul class="space-y-2 text-gray-600">
+<li class="flex items-center">
+<i class="ri-check-line text-primary mr-2"></i>
+Social Media Ads & Content Creation
+</li>
+<li class="flex items-center">
+<i class="ri-check-line text-primary mr-2"></i>
+Email & Newsletter Campaigns
+</li>
+<li class="flex items-center">
+<i class="ri-check-line text-primary mr-2"></i>
+Influencer & PR Outreach
+</li>
+</ul>
+</div>
+<div class="card bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+<div class="w-16 h-16 flex items-center justify-center bg-primary/10 rounded-2xl mb-6">
+<i class="ri-line-chart-line text-2xl text-primary"></i>
+</div>
+<h3 class="text-2xl font-bold mb-4 text-secondary">Backer Engagement</h3>
+<p class="text-gray-600 mb-6 leading-relaxed">
+We manage communication, updates, and engagement strategies to keep your supporters informed, excited, and connected throughout the campaign.</p>
+<ul class="space-y-2 text-gray-600">
+<li class="flex items-center">
+<i class="ri-check-line text-primary mr-2"></i>
+Regular Campaign Updates 
+</li>
+<li class="flex items-center">
+<i class="ri-check-line text-primary mr-2"></i>
+Backer Communication & Support
+</li>
+<li class="flex items-center">
+<i class="ri-check-line text-primary mr-2"></i>
+Community Growth & Retention </li>
+</ul>
+</div>
+</div>
+<div class="text-center">
+<button class="btn-primary px-8 py-4 !rounded-button font-semibold text-lg whitespace-nowrap" data-page="services">
+View All Services
+</button>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-20 bg-gray-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16">
+<h2 class="text-3xl md:text-4xl font-bold mb-4 text-secondary">What Our Clients Say</h2>
+<p class="text-xl text-gray-600">
+Don't just take our word for it, hear from our satisfied clients
+</p>
+</div>
+<div class="grid md:grid-cols-2 gap-8">
+<div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+<div class="flex items-center mb-6">
+<img src="https://readdy.ai/api/search-image?query=professional%20business%20woman%20headshot%2C%20confident%20smile%2C%20modern%20office%20background%2C%20corporate%20portrait%2C%20professional%20attire%2C%20natural%20lighting%2C%20contemporary%20business%20photography&width=80&height=80&seq=testimonial1&orientation=squarish"
+alt="Sarah Johnson" class="w-16 h-16 rounded-full object-cover mr-4">
+<div>
+<h4 class="font-bold text-secondary">Sarah Johnson</h4>
+<p class="text-gray-600">CEO, TechStart Solutions</p>
+</div>
+</div>
+<p class="text-gray-700 leading-relaxed italic">
+"Fundoracity transformed our online presence completely. Their digital marketing strategies increased our website traffic by 300% and our lead generation by 250%. The team is professional, responsive, and truly understands our business needs."
+</p>
+<div class="flex text-yellow-400 mt-4">
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+</div>
+</div>
+<div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+<div class="flex items-center mb-6">
+<img src="https://readdy.ai/api/search-image?query=professional%20business%20man%20headshot%2C%20confident%20expression%2C%20modern%20office%20setting%2C%20corporate%20portrait%2C%20business%20suit%2C%20natural%20lighting%2C%20contemporary%20professional%20photography&width=80&height=80&seq=testimonial2&orientation=squarish"
+alt="Michael Chen" class="w-16 h-16 rounded-full object-cover mr-4">
+<div>
+<h4 class="font-bold text-secondary">Michael Chen</h4>
+<p class="text-gray-600">Founder, EcoInnovate</p>
+</div>
+</div>
+<p class="text-gray-700 leading-relaxed italic">
+"Our crowdfunding campaign exceeded our $50K goal by 180% thanks to Fooundoracity fundraising expertise. They handled everything from strategy to promotion, and their attention to detail was exceptional. Highly recommended!"
+</p>
+<div class="flex text-yellow-400 mt-4">
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ -->
+<section class="py-20">
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16">
+<h2 class="text-3xl md:text-4xl font-bold mb-4 text-secondary">Frequently Asked Questions</h2>
+<p class="text-xl text-gray-600">
+Get answers to the most common questions about our services
+</p>
+</div>
+<div class="space-y-4">
+<div class="faq-item">
+<button class="faq-question w-full text-left py-6 flex justify-between items-center font-semibold text-lg text-secondary">
+How long does it take to complete a website project?
+<i class="ri-arrow-down-s-line text-xl transition-transform"></i>
+</button>
+<div class="faq-content px-0 pb-6">
+<p class="text-gray-600 leading-relaxed">
+Most website projects are completed within 4-8 weeks, depending on complexity and requirements. We provide a detailed timeline during our initial consultation and keep you updated throughout the development process.
+</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-question w-full text-left py-6 flex justify-between items-center font-semibold text-lg text-secondary">
+Do you manage digital marketing campaigns ongoing?
+<i class="ri-arrow-down-s-line text-xl transition-transform"></i>
+</button>
+<div class="faq-content px-0 pb-6">
+<p class="text-gray-600 leading-relaxed">
+Yes, we offer comprehensive ongoing digital marketing management including social media, PPC campaigns, content creation, and performance monitoring. We provide monthly reports and strategy adjustments based on results.
+</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-question w-full text-left py-6 flex justify-between items-center font-semibold text-lg text-secondary">
+What's included in your fundraising promotion service?
+<i class="ri-arrow-down-s-line text-xl transition-transform"></i>
+</button>
+<div class="faq-content px-0 pb-6">
+<p class="text-gray-600 leading-relaxed">
+Our fundraising service includes campaign strategy development, platform setup and optimization, content creation, social media promotion, email marketing, influencer outreach, and ongoing campaign management with regular performance reports.
+</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-question w-full text-left py-6 flex justify-between items-center font-semibold text-lg text-secondary">
+What makes Fundoracity different from other agencies?
+<i class="ri-arrow-down-s-line text-xl transition-transform"></i>
+</button>
+<div class="faq-content px-0 pb-6">
+<p class="text-gray-600 leading-relaxed">
+We combine technical expertise with creative strategy and focus on measurable results. Our team stays updated with the latest digital trends, and we provide personalized service with dedicated account management for every client.
+</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Mini Contact Form -->
+<section class="py-20 bg-primary/5">
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-12">
+<h2 class="text-3xl md:text-4xl font-bold mb-4 text-secondary">Ready to Get Started?</h2>
+<p class="text-xl text-gray-600">
+Let's discuss your project and how we can help you achieve your goals
+</p>
+</div>
+<form id="contact-form" class="bg-white p-8 rounded-2xl shadow-lg max-w-2xl mx-auto">
+<div class="grid md:grid-cols-2 gap-6 mb-6">
+<div>
+<input type="text" id="name" name="name" placeholder="Your Name" required
+class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+</div>
+<div>
+<input type="email" id="email" name="email" placeholder="Your Email" required
+class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+</div>
+</div>
+<div class="mb-6">
+<textarea id="message" name="message" rows="4" placeholder="Your Message" required
+class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent resize-none"></textarea>
+</div>
+<div class="text-center">
+<button type="submit" class="btn-primary px-8 py-4 !rounded-button font-semibold text-lg whitespace-nowrap">
+Send Message
+</button>
+</div>
+</form>
+</div>
+</section>
+</div>
+<!-- About Page -->
+<div id="about" class="page">
+<section class="pt-20 pb-16 bg-gray-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16">
+<h1 class="text-4xl md:text-5xl font-bold mb-6 text-secondary">About Fundora City</h1>
+<p class="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+We are a passionate team of digital experts dedicated to helping businesses thrive in the digital age through innovative solutions and strategic thinking.
+</p>
+</div>
+</div>
+</section>
+<section class="py-20">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid md:grid-cols-2 gap-16 items-center mb-20">
+<div>
+<h2 class="text-3xl md:text-4xl font-bold mb-6 text-secondary">Our Story</h2>
+<p class="text-lg text-gray-600 mb-6 leading-relaxed">
+Founded in 2020, Fundoracity was built on a simple belief: every great idea deserves the chance to be funded. Our founders, with expertise in crowdfunding, marketing, and business strategy, recognized the gap between creator's needs and the limited support traditional agencies provided, so we set out to bridge it.
+</p>
+<p class="text-lg text-gray-600 mb-6 leading-relaxed">
+We started with a mission to democratize funding by providing results-driven crowdfunding services that combine powerful storytelling with proven strategies. Today, we've helped over 100+ creators and businesses launch successful campaigns and achieve their funding goals.
+</p>
+<p class="text-lg text-gray-600 leading-relaxed">
+Our approach is simple: we listen, we strategize, we execute, and we measure. Every project is treated as a partnership, and every success is shared.
+</p>
+</div>
+<div>
+<img src="https://readdy.ai/api/search-image?query=modern%20digital%20agency%20office%20space%2C%20creative%20workspace%20with%20multiple%20monitors%2C%20collaborative%20environment%2C%20contemporary%20design%2C%20natural%20lighting%2C%20professional%20team%20atmosphere%2C%20technology%20and%20innovation%20focus&width=600&height=500&seq=about2&orientation=landscape"
+alt="Our office" class="w-full h-96 object-cover rounded-2xl shadow-lg">
+</div>
+</div>
+<div class="grid md:grid-cols-2 gap-12 mb-20">
+<div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+<div class="w-16 h-16 flex items-center justify-center bg-primary/10 rounded-2xl mb-6">
+<i class="ri-target-line text-2xl text-primary"></i>
+</div>
+<h3 class="text-2xl font-bold mb-4 text-secondary">Our Mission</h3>
+<p class="text-gray-600 leading-relaxed">
+To empower creators and businesses of all sizes with innovative crowdfunding strategies that drive funding success, amplify their story, and build meaningful connections with their backers. We believe in making crowdfunding success accessible and achievable for everyone.
+</p>
+</div>
+<div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+<div class="w-16 h-16 flex items-center justify-center bg-primary/10 rounded-2xl mb-6">
+<i class="ri-eye-line text-2xl text-primary"></i>
+</div>
+<h3 class="text-2xl font-bold mb-4 text-secondary">Our Vision</h3>
+<p class="text-gray-600 leading-relaxed">
+To become the leading crowdfunding agency that creators and businesses trust for successful campaign experiences. We envision a future where every great idea can leverage the power of crowdfunding to achieve its goals and make a lasting impact.
+</p>
+</div>
+</div>
+<div class="bg-gray-50 p-12 rounded-3xl">
+<div class="text-center mb-12">
+<h2 class="text-3xl md:text-4xl font-bold mb-4 text-secondary">Why Choose Fundoracity? <h2>
+<p class="text-xl text-gray-600">
+Here's what sets us apart from other Crownfunding agencies
+</p>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<div class="text-center">
+<div class="w-20 h-20 flex items-center justify-center bg-primary/10 rounded-2xl mb-6 mx-auto">
+<i class="ri-funds-box-line text-3xl text-primary"></i>
+</div>
+<h3 class="text-xl font-bold mb-4 text-secondary">Crowdfunding Expertise</h3>
+<p class="text-gray-600 leading-relaxed">
+We understand the crowdfunding landscape and know exactly what it takes to create successful campaigns that resonate with backers.
+</p>
+</div>
+<div class="text-center">
+<div class="w-20 h-20 flex items-center justify-center bg-primary/10 rounded-2xl mb-6 mx-auto">
+<i class="ri-movie-line text-3xl text-primary"></i>
+</div>
+<h3 class="text-xl font-bold mb-4 text-secondary">Professional Content</h3>
+<p class="text-gray-600 leading-relaxed">
+From compelling campaign videos to engaging storytelling, we craft high, quality content that connects with your audience and builds trust.
+</p>
+</div>
+<div class="text-center">
+<div class="w-20 h-20 flex items-center justify-center bg-primary/10 rounded-2xl mb-6 mx-auto">
+<i class="ri-team-line text-3xl text-primary"></i>
+</div>
+<h3 class="text-xl font-bold mb-4 text-secondary">Campaign Support</h3>
+<p class="text-gray-600 leading-relaxed">
+Our dedicated team provides full support throughout your campaign, helping you reach and even exceed your funding goals.
+</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Services Page -->
+<div id="services" class="page">
+<section class="pt-20 pb-16 bg-gray-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16">
+<h1 class="text-4xl md:text-5xl font-bold mb-6 text-secondary">Our Services</h1>
+<p class="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+We provide end-to-end solutions to help you plan, launch, promote, and manage successful crowdfunding campaigns that exceed funding goals.
+</p>
+</div>
+</div>
+</section>
+<!-- Digital Marketing -->
+<section class="py-20">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid md:grid-cols-2 gap-16 items-center mb-20">
+<div>
+<div class="w-20 h-20 flex items-center justify-center bg-primary/10 rounded-2xl mb-8">
+<i class="ri-funds-line text-3xl text-primary"></i>
+</div>
+<h2 class="text-3xl md:text-4xl font-bold mb-6 text-secondary">Expert Crowdfunding Services</h2>
+<p class="text-lg text-gray-600 mb-8 leading-relaxed">
+We specialize in creating and managing successful crowdfunding campaigns. Our comprehensive approach covers everything from initial strategy to campaign completion, helping you reach and exceed your funding goals with proven methods and expert support.
+</p>
+<div class="grid sm:grid-cols-2 gap-6 mb-8">
+<div class="flex items-start">
+<i class="ri-check-line text-primary mr-3 mt-1"></i>
+<div>
+<h4 class="font-semibold text-secondary mb-1">Social Media Management</h4>
+<p class="text-gray-600 text-sm">Complete social media strategy and content creation</p>
+</div>
+</div>
+<div class="flex items-start">
+<i class="ri-check-line text-primary mr-3 mt-1"></i>
+<div>
+<h4 class="font-semibold text-secondary mb-1">PPC Advertising</h4>
+<p class="text-gray-600 text-sm">Google Ads, Facebook Ads, and other platforms</p>
+</div>
+</div>
+<div class="flex items-start">
+<i class="ri-check-line text-primary mr-3 mt-1"></i>
+<div>
+<h4 class="font-semibold text-secondary mb-1">Content Marketing</h4>
+<p class="text-gray-600 text-sm">Blog posts, videos, and engaging content</p>
+</div>
+</div>
+<div class="flex items-start">
+<i class="ri-check-line text-primary mr-3 mt-1"></i>
+<div>
+<h4 class="font-semibold text-secondary mb-1">Email Marketing</h4>
+<p class="text-gray-600 text-sm">Automated campaigns and newsletters</p>
+</div>
+</div>
+</div>
+<button class="btn-primary px-8 py-4 !rounded-button font-semibold whitespace-nowrap">
+Get Marketing Quote
+</button>
+</div>
+<div>
+<img src="https://readdy.ai/api/search-image?query=digital%20marketing%20dashboard%20with%20analytics%20charts%2C%20social%20media%20metrics%2C%20campaign%20performance%20data%2C%20modern%20interface%20design%2C%20colorful%20data%20visualization%2C%20professional%20marketing%20workspace%2C%20contemporary%20business%20analytics&width=600&height=500&seq=service1&orientation=landscape"
+alt="Digital Marketing" class="w-full h-96 object-cover rounded-2xl shadow-lg">
+</div>
+</div>
+</div>
+</section>
+<!-- Website Development -->
+<section class="py-20 bg-gray-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid md:grid-cols-2 gap-16 items-center mb-20">
+<div class="order-2 md:order-1">
+<img src="https://readdy.ai/api/search-image?query=modern%20website%20development%20workspace%2C%20multiple%20screens%20showing%20responsive%20web%20design%2C%20clean%20code%20editor%2C%20contemporary%20web%20development%20environment%2C%20professional%20developer%20setup%2C%20modern%20UI%2FUX%20design%20process&width=600&height=500&seq=service2&orientation=landscape"
+alt="Website Development" class="w-full h-96 object-cover rounded-2xl shadow-lg">
+</div>
+<div class="order-1 md:order-2">
+<div class="w-20 h-20 flex items-center justify-center bg-primary/10 rounded-2xl mb-8">
+<i class="ri-code-line text-3xl text-primary"></i>
+</div>
+<h2 class="text-3xl md:text-4xl font-bold mb-6 text-secondary">Website Development</h2>
+<p class="text-lg text-gray-600 mb-8 leading-relaxed">
+We create stunning, high-performance websites that not only look amazing but also drive results. Our websites are built with the latest technologies and optimized for speed, SEO, and user experience.
+</p>
+<div class="grid sm:grid-cols-2 gap-6 mb-8">
+<div class="flex items-start">
+<i class="ri-check-line text-primary mr-3 mt-1"></i>
+<div>
+<h4 class="font-semibold text-secondary mb-1">Responsive Design</h4>
+<p class="text-gray-600 text-sm">Perfect on all devices and screen sizes</p>
+</div>
+</div>
+<div class="flex items-start">
+<i class="ri-check-line text-primary mr-3 mt-1"></i>
+<div>
+<h4 class="font-semibold text-secondary mb-1">SEO Optimization</h4>
+<p class="text-gray-600 text-sm">Built-in SEO best practices</p>
+</div>
+</div>
+<div class="flex items-start">
+<i class="ri-check-line text-primary mr-3 mt-1"></i>
+<div>
+<h4 class="font-semibold text-secondary mb-1">E-commerce Solutions</h4>
+<p class="text-gray-600 text-sm">Complete online store functionality</p>
+</div>
+</div>
+<div class="flex items-start">
+<i class="ri-check-line text-primary mr-3 mt-1"></i>
+<div>
+<h4 class="font-semibold text-secondary mb-1">CMS Integration</h4>
+<p class="text-gray-600 text-sm">Easy content management systems</p>
+</div>
+</div>
+</div>
+<button class="btn-primary px-8 py-4 !rounded-button font-semibold whitespace-nowrap">
+Get Development Quote
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Fundraising Setup -->
+<section class="py-20">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid md:grid-cols-2 gap-16 items-center">
+<div>
+<div class="w-20 h-20 flex items-center justify-center bg-primary/10 rounded-2xl mb-8">
+<i class="ri-funds-line text-3xl text-primary"></i>
+</div>
+<h2 class="text-3xl md:text-4xl font-bold mb-6 text-secondary">Fundraising Setup & Promotion</h2>
+<p class="text-lg text-gray-600 mb-8 leading-relaxed">
+Launch successful crowdfunding campaigns with our comprehensive fundraising services. From strategy development to campaign management, we help you reach and exceed your funding goals.
+</p>
+<div class="grid sm:grid-cols-2 gap-6 mb-8">
+<div class="flex items-start">
+<i class="ri-check-line text-primary mr-3 mt-1"></i>
+<div>
+<h4 class="font-semibold text-secondary mb-1">Campaign Strategy</h4>
+<p class="text-gray-600 text-sm">Comprehensive planning and positioning</p>
+</div>
+</div>
+<div class="flex items-start">
+<i class="ri-check-line text-primary mr-3 mt-1"></i>
+<div>
+<h4 class="font-semibold text-secondary mb-1">Platform Setup</h4>
+<p class="text-gray-600 text-sm">Kickstarter, Indiegogo, and other platforms</p>
+</div>
+</div>
+<div class="flex items-start">
+<i class="ri-check-line text-primary mr-3 mt-1"></i>
+<div>
+<h4 class="font-semibold text-secondary mb-1">Content Creation</h4>
+<p class="text-gray-600 text-sm">Videos, graphics, and compelling copy</p>
+</div>
+</div>
+<div class="flex items-start">
+<i class="ri-check-line text-primary mr-3 mt-1"></i>
+<div>
+<h4 class="font-semibold text-secondary mb-1">Promotion & Marketing</h4>
+<p class="text-gray-600 text-sm">Multi-channel campaign promotion</p>
+</div>
+</div>
+</div>
+<button class="btn-primary px-8 py-4 !rounded-button font-semibold whitespace-nowrap">
+Get Fundraising Quote
+</button>
+</div>
+<div>
+<img src="https://readdy.ai/api/search-image?query=successful%20crowdfunding%20campaign%20dashboard%2C%20funding%20progress%20charts%2C%20backer%20statistics%2C%20campaign%20analytics%2C%20modern%20fundraising%20platform%20interface%2C%20professional%20crowdfunding%20workspace%2C%20contemporary%20business%20success%20metrics&width=600&height=500&seq=service3&orientation=landscape"
+alt="Fundraising Setup" class="w-full h-96 object-cover rounded-2xl shadow-lg">
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Contact Page -->
+<div id="contact" class="page">
+<section class="pt-20 pb-16 bg-gray-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16">
+<h1 class="text-4xl md:text-5xl font-bold mb-6 text-secondary">Let's Work Together</h1>
+<p class="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+Ready to transform your digital presence? Get in touch with us today and let's discuss how we can help you achieve your goals.
+</p>
+</div>
+</div>
+</section>
+<section class="py-20">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid md:grid-cols-2 gap-16">
+<div>
+<h2 class="text-3xl font-bold mb-8 text-secondary">Get In Touch</h2>
+<form id="main-contact-form" class="space-y-6">
+<div class="grid sm:grid-cols-2 gap-6">
+<div>
+<input type="text" id="contact-name" name="name" placeholder="Your Name" required
+class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+</div>
+<div>
+<input type="email" id="contact-email" name="email" placeholder="Your Email" required
+class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+</div>
+</div>
+<div>
+<input type="text" id="contact-subject" name="subject" placeholder="Subject" required
+class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+</div>
+<div>
+<textarea id="contact-message" name="message" rows="6" placeholder="Your Message" required
+class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent resize-none"></textarea>
+</div>
+<button type="submit" class="btn-primary px-8 py-4 !rounded-button font-semibold text-lg whitespace-nowrap">
+Send Message
+</button>
+</form>
+</div>
+<div>
+<h2 class="text-3xl font-bold mb-8 text-secondary">Contact Information</h2>
+<div class="space-y-8">
+<div class="flex items-start">
+<div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-lg mr-4 mt-1">
+<i class="ri-mail-line text-xl text-primary"></i>
+</div>
+<div>
+<h3 class="font-semibold text-secondary mb-1">Email</h3>
+<p class="text-gray-600">fundoracity@gmail.com</p>
+</div>
+</div>
+<div class="flex items-start">
+</div>
+</div>
+<div class="flex items-start">
+<div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-lg mr-4 mt-1">
+<i class="ri-time-line text-xl text-primary"></i>
+</div>
+<div>
+<h3 class="font-semibold text-secondary mb-1">Business Hours</h3>
+<p class="text-gray-600">Monday - Friday: 9:00 AM - 6:00 PM</p>
+<p class="text-gray-600">Saturday: 10:00 AM - 4:00 PM</p>
+</div>
+</div>
+</div>
+<div class="mt-12">
+<h3 class="text-xl font-bold mb-6 text-secondary">Follow Us</h3>
+<div class="flex space-x-4">
+<a href="https://www.facebook.com/fundoracity" target="_blank" class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-lg hover:bg-primary hover:text-white transition-colors">
+<i class="ri-facebook-fill text-xl"></i>
+</a>
+<a href="https://twitter.com/fundoracity" target="_blank" class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-lg hover:bg-primary hover:text-white transition-colors">
+<i class="ri-twitter-fill text-xl"></i>
+</a>
+<a href="https://www.instagram.com/fundoracity/" target="_blank" class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-lg hover:bg-primary hover:text-white transition-colors">
+<i class="ri-instagram-fill text-xl"></i>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer -->
+<footer class="bg-secondary text-white py-16">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid md:grid-cols-4 gap-8 mb-12">
+<div>
+<div class="flex items-center mb-6">
+<span class="text-2xl font-bold font-['Bitcount Grid Single'] text-primary">fundoracity</span>
+</div>
+<p class="text-gray-300 leading-relaxed mb-6">
+Empowering creators and businesses with innovative crowdfunding strategies that drive funding success and bring great ideas to life.
+</p>
+<div class="flex space-x-4">
+<a href="https://www.facebook.com/fundoracity" target="_blank" class="w-10 h-10 flex items-center justify-center bg-gray-700 rounded-lg hover:bg-primary hover:text-secondary transition-colors">
+<i class="ri-facebook-fill"></i>
+</a>
+<a href="https://twitter.com/fundoracity" target="_blank" class="w-10 h-10 flex items-center justify-center bg-gray-700 rounded-lg hover:bg-primary hover:text-secondary transition-colors">
+<i class="ri-twitter-fill"></i>
+</a>
+<a href="https://www.instagram.com/fundoracity/" target="_blank" class="w-10 h-10 flex items-center justify-center bg-gray-700 rounded-lg hover:bg-primary hover:text-secondary transition-colors">
+<i class="ri-instagram-fill"></i>
+</a>
+</div>
+</div>
+<div>
+<h3 class="text-xl font-bold mb-6">Quick Links</h3>
+<ul class="space-y-3">
+<li><a href="#" class="text-gray-300 hover:text-primary transition-colors" data-page="home">Home</a></li>
+<li><a href="#" class="text-gray-300 hover:text-primary transition-colors" data-page="about">About</a></li>
+<li><a href="#" class="text-gray-300 hover:text-primary transition-colors" data-page="services">Services</a></li>
+<li><a href="#" class="text-gray-300 hover:text-primary transition-colors" data-page="contact">Contact</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-xl font-bold mb-6">Services</h3>
+<ul class="space-y-3">
+<li><a href="#" class="text-gray-300 hover:text-primary transition-colors">Campaign Setup</a></li>
+<li><a href="#" class="text-gray-300 hover:text-primary transition-colors">Campaign Promotion</a></li>
+<li><a href="#" class="text-gray-300 hover:text-primary transition-colors">Backer Engagement</a></li>
+<li><a href="#" class="text-gray-300 hover:text-primary transition-colors">Influencer Outreach</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-xl font-bold mb-6">Contact Info</h3>
+<div class="space-y-3">
+<p class="text-gray-300">fundoracity@gmail.com</p>
+<p class="text-gray-300">Monday - Friday<br>9:00 AM - 6:00 PM</p>
+</div>
+</div>
+</div>
+<div class="border-t border-gray-700 pt-8 text-center">
+<p class="text-gray-300">
+© 2025 Fundoracity. All rights reserved. | Privacy Policy | Terms of Service
+</p>
+</div>
+</div>
+</footer>
+<script id="navigation-script">
+document.addEventListener('DOMContentLoaded', function() {
+const navLinks = document.querySelectorAll('.nav-link');
+const pages = document.querySelectorAll('.page');
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+function showPage(pageId) {
+pages.forEach(page => {
+page.classList.remove('active');
+});
+document.getElementById(pageId).classList.add('active');
+navLinks.forEach(link => {
+link.classList.remove('active');
+});
+document.querySelectorAll(`[data-page="${pageId}"]`).forEach(link => {
+link.classList.add('active');
+});
+window.scrollTo(0, 0);
+mobileMenu.classList.remove('active');
+}
+navLinks.forEach(link => {
+link.addEventListener('click', function(e) {
+e.preventDefault();
+const pageId = this.getAttribute('data-page');
+showPage(pageId);
+});
+});
+document.querySelectorAll('button[data-page]').forEach(button => {
+button.addEventListener('click', function(e) {
+e.preventDefault();
+const pageId = this.getAttribute('data-page');
+showPage(pageId);
+});
+});
+mobileMenuBtn.addEventListener('click', function() {
+mobileMenu.classList.toggle('active');
+});
+document.addEventListener('click', function(e) {
+if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+mobileMenu.classList.remove('active');
+}
+});
+});
+</script>
+<script id="faq-script">
+document.addEventListener('DOMContentLoaded', function() {
+const faqQuestions = document.querySelectorAll('.faq-question');
+faqQuestions.forEach(question => {
+question.addEventListener('click', function() {
+const content = this.nextElementSibling;
+const icon = this.querySelector('i');
+content.classList.toggle('active');
+icon.style.transform = content.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+});
+});
+});
+</script>
+<script id="form-script">
+document.addEventListener('DOMContentLoaded', function() {
+const contactForm = document.getElementById('contact-form');
+const mainContactForm = document.getElementById('main-contact-form');
+function handleFormSubmit(e) {
+e.preventDefault();
+const formData = new FormData(e.target);
+const data = Object.fromEntries(formData);
+console.log('Form submitted:', data);
+alert('Thank you for your message! We will get back to you soon.');
+e.target.reset();
+}
+if (contactForm) {
+contactForm.addEventListener('submit', handleFormSubmit);
+}
+if (mainContactForm) {
+mainContactForm.addEventListener('submit', handleFormSubmit);
+}
+});
+</script>
+</body>
+</html>
